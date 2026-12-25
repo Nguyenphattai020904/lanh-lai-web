@@ -1,0 +1,48 @@
+---
+import familjenLatin from "../fonts/familjen-latin.woff2?url";
+import familjenViet from "../fonts/familjen-vietnamese.woff2?url";
+import phuduLatin from "../fonts/phudu-latin.woff2?url";
+import phuduViet from "../fonts/phudu-vietnamese.woff2?url";
+import { TAI, THO } from "../tho.mjs";
+import "../styles.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#1b252a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:image" content={new URL("/chia-se.jpg", Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {[phuduLatin, phuduViet, familjenLatin, familjenViet].map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
+  </head>
+  <body>
+    <aside class="ban-mau" aria-label="Về bản mẫu này">
+      <p>Bản mẫu do <a href={TAI.site}>Nguyễn Phát Tài</a> làm, không sửa máy thật.</p>
+    </aside>
+    <slot />
+    <footer class="chan">
+      <p>
+        {THO.ten} là thợ giả định. Giá, số điện thoại, giờ làm, tiền xe đều là dữ liệu mẫu. Lời khuyên tự thử dựa theo sách hướng dẫn của hãng, máy
+        nhà bạn khác thì theo sách kèm máy.
+      </p>
+      <p><a href={`${TAI.site}dich-vu/`}>Làm trang như thế này</a></p>
+    </footer>
+    <slot name="cuoi" />
+  </body>
+</html>

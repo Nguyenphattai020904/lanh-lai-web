@@ -1,0 +1,106 @@
+---
+// Máy lạnh treo tường. Đổi theo bệnh nhờ các biến CSS đặt trong styles.css (--lanh, --nuoc, --dao, --den…).
+// Máy ở cuối trang dùng lại hình này, chỉ khác là đang khỏe.
+import { BENH } from "../benh.mjs";
+import { THO } from "../tho.mjs";
+import So from "./So.astro";
+
+interface Props {
+  khoe?: boolean;
+}
+const { khoe = false } = Astro.props;
+const k = khoe ? "k" : "b";
+const vach = Array.from({ length: 17 }, (_, i) => `M${120 + i * 35} 193l${(i - 8) * -1.6} 26`).join("");
+const khe = Array.from({ length: 34 }, (_, i) => `M${62 + i * 20} 14v7`).join("");
+---
+
+<svg class="may" viewBox="34 0 846 330" aria-hidden="true">
+  <defs>
+    <linearGradient id={`${k}-nap`} x2="0" y2="1">
+      <stop stop-color="#fff" />
+      <stop offset=".72" stop-color="#f3f6f6" />
+      <stop offset="1" stop-color="#d6dee0" />
+    </linearGradient>
+    <linearGradient id={`${k}-day`} x2="0" y2="1">
+      <stop stop-color="#e9eeef" />
+      <stop offset="1" stop-color="#b9c5c9" />
+    </linearGradient>
+    <linearGradient id={`${k}-ong`} x2="0" y2="1">
+      <stop stop-color="#fff" />
+      <stop offset="1" stop-color="#b7c3c7" />
+    </linearGradient>
+  </defs>
+
+  {/* Ống ra cục nóng, quấn băng trắng */}
+  <path class="bong" d="M752 78h92v34h-92z" />
+  <path fill={`url(#${k}-ong)`} d="M752 62h94v30h-94z" />
+  <path stroke="#9fadb2" stroke-width="2" fill="none" d="m776 62-9 30m31-30-9 30m31-30-9 30m31-30-9 30" />
+  <path fill="#e8edee" stroke="#a9b6ba" stroke-width="2" d="M842 50h8a4 4 0 0 1 4 4v46a4 4 0 0 1-4 4h-8z" />
+
+  {!khoe && (
+    <g class="thanlan" transform="translate(808 128) rotate(14)">
+      <path fill="none" stroke-width="5" stroke-linecap="round" d="M2 74c-2 18 14 22 8 42" />
+      <path fill="none" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round" d="M-3 28l-15 3-3-13M5 28l15-5 1-13M-4 62l-15 7-2 13M6 62l14 8 0 12" />
+      <path stroke="none" d="M1-4c7 0 11 6 11 13 0 5-4 8-5 12 5 8 6 17 5 27-1 11-4 20-8 32h-4c-6-11-10-20-10-31-1-10 1-19 5-27-2-4-5-7-5-12C-10 2-6-4 1-4z" />
+      <circle cx="-5" cy="7" r="2" fill="var(--tuong)" stroke="none" /><circle cx="7" cy="7" r="2" fill="var(--tuong)" stroke="none" />
+    </g>
+  )}
+
+  <path class="bong" d="M46 54q0-14 14-14h684q22 0 22 22v150q0 44-44 44H90q-44 0-44-44z" />
+  <g class="may-than">
+    <path fill={`url(#${k}-day)`} d="M34 34q0-22 22-22h688q22 0 22 22v164q0 40-40 40H74q-40 0-40-40z" />
+    <path fill="#aebbc0" d="M56 12h688q8 0 13 4l-6 6H49l-6-6q5-4 13-4z" />
+    <path stroke="#7f8e94" stroke-width="3" d={khe} />
+    {/* Nắp trước */}
+    <path fill={`url(#${k}-nap)`} d="M34 40q0-16 16-16h700q16 0 16 16v116q0 24-14 26H48q-14-2-14-26z" />
+    <path fill="none" stroke="#fff" stroke-width="3" d="M52 28h696" />
+    <path fill="none" stroke="#a7b4b9" stroke-width="2.5" d="M36 172q4 11 14 11h700q10 0 14-11" />
+    {/* Cửa gió, lá hướng gió bên trong */}
+    <path fill="#222b30" d="M88 188h624l-20 36H108z" />
+    <path stroke="#4a575e" stroke-width="4" d={vach} />
+    <path class="hoi-lanh" fill="none" d="M96 190h608" />
+    {/* Cánh đảo gió: mở khi máy chạy, khép khi mất nguồn */}
+    <path class="dao" d="M86 187h628l-20 40q-2 4-8 4H114q-6 0-8-4z" />
+    <text class="may-ten" x="66" y="78">{THO.ten}</text>
+    <circle class="den" cx="726" cy="156" r="5.5" />
+    <g class="may-so">
+      {khoe ? (
+        <svg x="642" y="136" width="66" height="36"><So so="25" /></svg>
+      ) : (
+        BENH.filter((b) => b.id !== "nguon").map((b) => (
+          <svg class={`chi chi-${b.id}`} x="642" y="136" width="66" height="36"><So so={b.so} /></svg>
+        ))
+      )}
+    </g>
+    {/* Tem thợ dán hông máy */}
+    <g class="tem-nho" transform="rotate(-3 640 72)">
+      <path fill="#fff" d="M566 40h152v58H566z" />
+      <path class="tem-mau" d="M566 40h152v20H566z" />
+      <text x="574" y="55.500">Sửa máy lạnh</text>
+      <text class="tem-so" x="574" y="87">{THO.soDoc}</text>
+    </g>
+    {!khoe && <path class="duoi chi chi-nguon" d="M764 122c26 4 18 26 34 30 14 3 14 18 8 30" />}
+  </g>
+
+  {khoe ? (
+    <g class="gio-mat">
+      <path d="M150 246c-14 22 6 34-8 62M250 248c-10 24 8 40-4 72M360 250c-6 26 8 40 0 72M470 250c4 26-8 40 0 72M570 248c12 24-6 40 6 72M660 246c16 22-4 34 10 62" />
+    </g>
+  ) : (
+    <>
+      <g class="chi chi-lanh hoi-nong">
+        <path d="M160 250c-16 16 14 22-2 46M280 250c-16 20 14 28-2 58M400 250c-16 20 14 28-2 58M520 250c-16 20 14 28-2 58M640 250c-16 16 14 22-2 46" />
+        <path class="mui-ten" d="m146 286 11 14 13-12M266 298l11 14 13-12M386 298l11 14 13-12M506 298l11 14 13-12M626 286l11 14 13-12" />
+      </g>
+      <g class="chi chi-nuoc giot-nho">
+        <path d="M180 252q-10 15 0 22 10-7 0-22zM330 262q-12 18 0 26 12-8 0-26zM480 250q-9 14 0 20 9-6 0-20z" />
+      </g>
+      <g class="chi chi-keu tieng">
+        <path d="m24 60-12 20 12 14-12 20 12 14M230 256l22 12 14-12 22 12 14-12 22 12M470 256l22 12 14-12 22 12 14-12 22 12" />
+      </g>
+      <g class="chi chi-hoi mui">
+        <path d="M150 250q26 14 0 32t0 32M270 252q28 15 0 34t0 34M400 252q28 15 0 34t0 34M530 252q28 15 0 34t0 34M640 250q26 14 0 32t0 32" />
+      </g>
+    </>
+  )}
+</svg>

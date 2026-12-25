@@ -1,0 +1,77 @@
+# Lạnh Lại
+
+Landing page mẫu cho một thợ sửa máy lạnh, tủ lạnh tại nhà ở Bến Tre. Tiệm, số điện thoại, giá đều là giả định. Trang ghi rõ là bản mẫu, có `noindex`.
+
+Khách bấm bệnh của máy (không lạnh, chảy nước, kêu to, có mùi hôi, không lên nguồn). Cả trang đổi theo: máy vẽ trên tường, lý do hay gặp, cách tự thử, giá sửa, dòng được tô trong bảng giá, tin Zalo mẫu.
+
+HTML và CSS thuần, không có JavaScript. Cả trang kể cả phông chữ khoảng 57 KB nén.
+
+## Chạy
+
+```
+npm install
+npm run dev        # cổng khai trong D:\TAI\.claude\launch.json là 4330
+npm run build      # ra dist/
+```
+
+## Sửa chữ và giá ở đâu
+
+| Muốn sửa | Mở file |
+| --- | --- |
+| Số điện thoại, giờ làm, phí coi máy, tiền xe | `src/tho.mjs` |
+| Giá sửa máy lạnh, tủ lạnh | `src/gia.mjs` |
+| Lý do, bước tự thử, dấu hiệu nguy hiểm, tin Zalo của từng bệnh | `src/benh.mjs` |
+| Chữ các phần còn lại | `src/pages/index.astro` |
+| Màu, cỡ chữ | đầu file `src/styles.css` |
+| Hình vẽ | `src/components/May.astro`, `Cot.astro`, `Hinh.astro` |
+
+Giá chỉ ghi một chỗ. Đổi trong `gia.mjs` thì màn hình remote, tờ hướng dẫn và bảng giá cùng đổi.
+
+Năm bệnh đổi qua lại nhờ `:has()` trong CSS. Trình duyệt cũ chưa có `:has()` thì trang giấu remote và bày cả năm bệnh.
+
+## Kiểm
+
+```
+npm run build
+node kiem/thu.mjs                              # bài thử riêng, thêm tên phần để chạy một phần
+node D:/TAI/landing-chung/kiem.mjs lanh-lai-web   # bộ kiểm chung
+node kiem/chup.mjs 390x800:lanh,nuoc 1440x900:nguon:full   # chụp hình vào kiem/hinh/
+```
+
+Các lệnh này dùng Chrome trên máy và `playwright-core` ở `D:/TAI/de-web/mau-3d`.
+
+Ảnh chia sẻ chụp từ chính trang: build, chạy `node kiem/chia-se.mjs`, rồi build lại.
+
+## Nguồn của lời khuyên
+
+Trang chỉ dặn việc chủ nhà làm được. Mở nắp trước và rửa lưới lọc là việc sách hãng cho người dùng tự làm. Không dặn tháo ốc, mở hộp điện hay đụng tới gas.
+
+**Đã đọc bản gốc**
+
+- Sách hướng dẫn Daikin FTKXS50/60/71FV1B, 3P190111-1C, trang 24 tới 28: gạt cầu dao trước khi vệ sinh, cách rút và rửa lưới lọc, ấn nắp cho khít, chờ ba phút, quạt cục nóng còn quay một phút, chạy quạt cho khô trong máy, khi nào phải ngưng và gọi thợ.
+  https://www.daikin.co.uk/content/dam/document-library/operation-manuals/ac/split/ftks-f/FTKXS50-60-71FV1B_3P190111-1C_Operation%20manuals_English.pdf
+
+**Đã đọc qua công cụ lấy trang, là bài của nơi bán hàng**
+
+- Điện Máy Xanh: máy không lạnh (bài 629331), máy không hoạt động (1296418), tủ lạnh (949143, 903140, 667631, 579942)
+- FPT Shop: máy kêu to (182365), máy bị nhảy CB (154238)
+- CellphoneS: điều hòa không vào điện. Meta.vn: điều hòa bị nhảy aptomat (16526)
+- Midea Việt Nam: máy lạnh không mát, chỉ đọc được một phần
+
+**Chỉ thấy trong kết quả tìm kiếm, chưa mở được bản gốc**
+
+- Đại học Washington: cầu dao nhảy thì chỉ gạt lại một lần. https://ehs.washington.edu/system/files/resources/resetting-circuit-breakers.pdf
+- LG: không dùng vật nhọn cạy tuyết. https://www.lg.com/ae/support/product-help/CT20076033-1429070554480
+- Thằn lằn, gián làm chạm board. Một số nguyên nhân chảy nước và mùi hôi (FPT Shop 171043, 166036)
+
+## Nguồn của giá
+
+Giá trên trang là giả định. Trước khi dùng cho thợ thật phải hỏi giá của thợ đó.
+
+- Đặt theo bảng giá tham khảo của Điện Máy Xanh (bài 1585356, cập nhật 6/11/2025; bài 1581811 về gas, 20/8/2025) và FPT Shop (196125): thay tụ, thay mô tơ quạt, sửa hoặc thay board, block, thông ống nước, nạp gas.
+- Chỉ thấy trong kết quả tìm kiếm: rửa máy 200.000đ, hàn chỗ xì gas.
+- Tự đặt, không có nguồn: tủ lạnh, rửa kỹ, siết ốc, thay cầu dao, tách ống, treo lại máy, phí coi máy, tiền xe, bảo hành ba tháng.
+
+## Chữ và hình
+
+Phudu và Familjen Grotesk, giấy phép OFL, bản quyền nằm cạnh phông trong `src/fonts/`. Hình trên trang là SVG tự vẽ.

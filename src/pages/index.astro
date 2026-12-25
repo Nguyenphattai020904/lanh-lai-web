@@ -1,0 +1,262 @@
+---
+import Cot from "../components/Cot.astro";
+import Gia from "../components/Gia.astro";
+import Hinh from "../components/Hinh.astro";
+import May from "../components/May.astro";
+import So from "../components/So.astro";
+import Base from "../layouts/Base.astro";
+import { BENH, giaBenh } from "../benh.mjs";
+import { BLOCK, dong, GIA, TU_LANH } from "../gia.mjs";
+import { THO } from "../tho.mjs";
+
+const tel = `tel:${THO.so}`;
+// Biểu tượng trên phím, nét 2,4 trong khung 28
+const ICON = {
+  lanh: "M14 4v3m0 14v3M4 14h3m14 0h3M7 7l2 2m10 10 2 2m0-14-2 2M9 19l-2 2M14 9.500a4.500 4.500 0 1 0 .1 0z",
+  nuoc: "M14 4q-13 16 0 20 13-4 0-20zM10 17q1 3 4 3",
+  keu: "M4 11v6h4l6 5V6l-6 5zM18 10q3 4 0 8M22 7q5 7 0 14",
+  hoi: "M8 24q6-5 0-10T8 4M14 24q6-5 0-10t0-10M20 24q6-5 0-10t0-10",
+  nguon: "M14 4v10M8.500 7.500a9 9 0 1 0 11 0",
+};
+const COT = 2500; // hết trục giá, nghìn đồng
+const pc = (n: number) => `${(n / COT) * 100}%`;
+const giaXep = Object.entries(GIA).sort((a, b) => a[1].toi - b[1].toi || a[1].tu - b[1].tu);
+const benhCua = (k: string) => BENH.filter((b) => b.lyDo.some(([, g]) => g === k));
+const TU = [
+  ["Ngăn đá đóng tuyết dày", "Ron cửa hở nên hơi ẩm chui vô, hoặc bộ xả tuyết hư. Rút phích, dọn đồ ra, mở cửa cho tuyết tan hết rồi lau khô. Đừng lấy dao cạy, trúng dàn lạnh là hư nặng.", "Thay ron", TU_LANH.ron],
+  ["Ngăn đá lạnh, ngăn dưới không", "Coi đồ ăn có bít lỗ gió giữa hai ngăn không, lấy bớt ra. Vẫn vậy thì quạt gió bên trong đứng.", "Thay quạt gió", TU_LANH.gio],
+  ["Nước đọng dưới hộc rau, chảy ra sàn", "Ống xả nước nghẹt, hoặc khay hứng phía sau bị nứt. Rút phích, lau khô rồi mới coi phía sau.", "Thông ống xả", TU_LANH.nuoc],
+  ["Kêu to, rung lạch cạch", "Kê lại cho bốn chân đều, dẹp đồ trên nóc tủ. Tủ đang xả tuyết mà lách cách vài tiếng thì không phải hư.", "Kê lại, thay rờ le", TU_LANH.keu],
+];
+---
+
+<Base
+  title="Lạnh Lại, sửa máy lạnh, tủ lạnh tận nhà ở Bến Tre"
+  description="Máy lạnh không lạnh, chảy nước, kêu to, có mùi hôi, không lên nguồn: bấm đúng bệnh để coi lý do hay gặp, cách tự thử an toàn và giá khoảng bao nhiêu."
+>
+  <Hinh />
+  <header class="dau">
+    <a class="ten" href="/">{THO.ten}</a>
+    <nav aria-label="Trong trang">
+      <a href="#gia">Bảng giá</a>
+      <a href="#tu-lanh">Tủ lạnh</a>
+      <a class="rong" href="#toi-nha">Thợ tới nhà</a>
+    </nav>
+    <a class="dau-so" href={tel}>{THO.soDoc}</a>
+  </header>
+
+  <main>
+    <section class="tuong">
+      <May />
+      <div class="loi">
+        <h1>Máy lạnh trở chứng?</h1>
+        <p>
+          Thợ tới tận nhà, quanh Bến Tre. Tủ lạnh cũng sửa. Tới coi máy <b>{dong(THO.coiMay)}</b>, sửa thì trừ lại.
+        </p>
+      </div>
+      <Cot />
+
+      <div class="remote">
+        <div class="lcd">
+          <div role="status">
+          {
+            BENH.map((b) => (
+              <div class={`chi chi-${b.id}`}>
+                <So so={b.so} />
+                <p>
+                  <span>Hay gặp nhất</span> {b.hay}
+                </p>
+                <p class="lcd-gia"><Gia {...giaBenh(b)} /></p>
+              </div>
+            ))
+          }
+          </div>
+          <a href="#tra-loi">Tự thử <svg viewBox="0 0 12 14" aria-hidden="true"><path d="M6 1v11M1 7l5 5 5-5" /></svg></a>
+        </div>
+        <fieldset>
+          <legend>Máy bị sao? Bấm một bệnh</legend>
+          {
+            BENH.map((b, i) => (
+              <div class={`o o-${b.id}`}>
+                <input type="radio" name="benh" id={`b-${b.id}`} value={b.id} checked={i === 0} />
+                <label for={`b-${b.id}`}>
+                  <svg viewBox="0 0 28 28" aria-hidden="true"><path d={ICON[b.id as keyof typeof ICON]} /></svg>
+                  {b.nut}
+                </label>
+              </div>
+            ))
+          }
+        </fieldset>
+        <p class="remote-goi"><a class="nut-goi" href={tel}>Gọi {THO.soDoc}</a></p>
+      </div>
+    </section>
+
+    <div class="to" id="tra-loi">
+      {
+        BENH.map((b) => (
+          <article class={`chi chi-${b.id} benh`} aria-labelledby={`t-${b.id}`} data-benh={b.id}><div class="benh-luoi">
+            <h2 id={`t-${b.id}`}>{b.ten}</h2>
+            <div class="ly-do">
+              <h3>Hay gặp, và giá sửa</h3>
+              <ul>
+                {b.lyDo.map(([vi, k]) => (
+                  <li>
+                    <p>{vi}</p>
+                    <p class="lam">
+                      <span>{k ? GIA[k as keyof typeof GIA].ten : "Tự làm được, khỏi gọi thợ"}</span>
+                      <Gia {...(k ? GIA[k as keyof typeof GIA] : { tu: 0, toi: 0 })} />
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div class="thu">
+              <h3>Tự thử trước khi gọi</h3>
+              <ol>
+                {b.thu.map(([h, t]) => (
+                  <li data-viec={h}>
+                    <svg class="buoc" aria-hidden="true"><use href={`#h-${h}`} /></svg>
+                    <p>{t}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div class="kem">
+              <p class="nguy">
+                <b>Đừng thử nữa, gạt cầu dao rồi gọi liền:</b> {b.nguy}
+              </p>
+              <p class="thuong">
+                <b>Cái này không phải hư:</b> {b.binhThuong}
+              </p>
+            </div>
+          </div></article>
+        ))
+      }
+      <p class="to-goi">
+        <span>Thử rồi mà vẫn vậy?</span>
+        <a class="nut-goi" href={tel}>Gọi {THO.soDoc}</a>
+        <button class="nut-zalo" type="button" popovertarget="tin-zalo">Nhắn Zalo</button>
+      </p>
+    </div>
+
+    <section class="tu" id="tu-lanh" aria-labelledby="t-tu">
+      <div class="canh-tren">
+        <h2 id="t-tu">Tủ lạnh cũng sửa</h2>
+        <div class="do">
+          <p><So so="-18" /> Ngăn đá</p>
+          <p><So so="3" /> Ngăn dưới</p>
+          <p>Chỉnh chừng này là vừa, lạnh hơn chỉ tốn điện.</p>
+        </div>
+        <div class="ron">
+          <h3>Thử ron cửa bằng tờ giấy</h3>
+          <p>Kẹp tờ giấy vô cửa, đóng lại rồi kéo. Tuột ra nhẹ hều là ron hở, tủ chạy hoài không nghỉ, tiền điện tăng theo.</p>
+        </div>
+      </div>
+      <ul class="canh-duoi">
+        {
+          TU.map(([ten, vi, lam, g]) => (
+            <li>
+              <h3>{ten}</h3>
+              <p>{vi}</p>
+              <p class="lam">
+                <span>{lam}</span>
+                <Gia {...(g as { tu: number; toi: number })} />
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="gia" id="gia" aria-labelledby="t-gia">
+      <div class="gia-dau">
+        <h2 id="t-gia">Giá từng việc</h2>
+        <p>
+          Cho máy treo tường một ngựa tới ngựa rưỡi, tính luôn công. Dòng có màu là việc hay gặp của bệnh bạn vừa bấm.
+        </p>
+      </div>
+      <div class="bang">
+        <svg class="truc" aria-hidden="true"><text y="18">0đ</text><text x="40%" y="18" text-anchor="middle">1 triệu</text><text x="80%" y="18" text-anchor="middle">2 triệu</text></svg>
+        <ul>
+          {
+            giaXep.map(([k, g]) => (
+              <li data-b={benhCua(k).map((b) => b.id).join(" ")}>
+                <span class="viec">{g.ten}</span>
+                <svg class="khoang" aria-hidden="true">
+                  <rect class="nen" width="100%" height="100%" />
+                  {g.tu === g.toi ? <circle cx={pc(g.tu)} cy="50%" r="7" /> : <rect x={pc(g.tu)} width={pc(g.toi - g.tu)} height="100%" />}
+                </svg>
+                <Gia {...g} />
+              </li>
+            ))
+          }
+        </ul>
+        <p class="block">
+          <b>Hư block thì khác.</b> Thay block <Gia {...BLOCK} />. Máy đã cũ mà tới mức đó, thợ sẽ nói thẳng: để tiền mua máy mới.
+        </p>
+      </div>
+    </section>
+
+    <section class="nha" id="toi-nha" aria-labelledby="t-nha">
+      <div class="nha-chu">
+        <h2 id="t-nha">Sửa xong, dán tem lên hông máy</h2>
+        <p>
+          Trên tem có ngày làm, việc đã làm, bảo hành tới bữa nào. Máy trở chứng lại thì đọc tem cho thợ nghe, khỏi nhớ.
+        </p>
+        <ul>
+          <li><b>Báo giá trước khi mở máy.</b> Không sửa thì chỉ trả {dong(THO.coiMay)} tiền coi máy.</li>
+          <li><b>Đồ hư thay ra để lại cho bạn coi.</b> Tụ phồng, board cháy đều nhìn thấy được.</li>
+          <li><b>Máy lạnh lại mới lấy tiền.</b> Bảo hành ba tháng phần đã sửa.</li>
+        </ul>
+      </div>
+      <div class="tem" role="img" aria-label="Tem mẫu: ngày 8 tháng 1 năm 2027, hàn đầu ống đồng, nạp gas, rửa hai cục, bảo hành tới 8 tháng 4 năm 2027">
+        <p class="tem-dau"><b>{THO.ten}</b><span>{THO.soDoc}</span></p>
+        <dl>
+          <dt>Ngày</dt><dd>8/1/2027</dd>
+          <dt>Đã làm</dt><dd>Hàn đầu ống đồng, nạp gas, rửa hai cục</dd>
+          <dt>Bảo hành</dt><dd>tới 8/4/2027</dd>
+        </dl>
+      </div>
+      <dl class="xe">
+        {THO.xe.map(([noi, phi]) => <div><dt>{noi}</dt><dd>{phi}</dd></div>)}
+        <div><dt>Giờ làm</dt><dd>{THO.gio}</dd></div>
+      </dl>
+    </section>
+
+    <section class="cuoi" aria-labelledby="t-cuoi">
+      <May khoe />
+      <h2 id="t-cuoi">Gọi thì nói sẵn ba điều</h2>
+      <ul>
+        <li><b>Máy hiệu gì, mấy ngựa.</b> Coi trên tem ở hông máy.</li>
+        <li>
+          <b>Bệnh gì, từ hồi nào.</b>
+          {BENH.map((b) => <span class={`chi chi-${b.id}`}>Bạn đang coi bệnh “{b.nut.toLowerCase()}”.</span>)}
+        </li>
+        <li><b>Nhà ở đâu, cục nóng treo chỗ nào.</b> Để thợ biết có cần đem thang.</li>
+      </ul>
+      <p class="so-to"><a href={tel}>{THO.soDoc}</a></p>
+      <p class="cuoi-zalo"><button class="nut-zalo" type="button" popovertarget="tin-zalo">Hoặc nhắn Zalo, coi tin mẫu</button></p>
+    </section>
+  </main>
+
+  <Fragment slot="cuoi">
+    <div class="hop" id="tin-zalo" popover role="dialog" aria-labelledby="t-tin">
+      <h2 id="t-tin">Tin nhắn sẽ như vầy</h2>
+      <div class="tin">
+        {
+          BENH.map((b) => (
+            <p class={`chi chi-${b.id}`}>
+              Chào Lạnh Lại, {b.tin} Máy hiệu ____, ____ ngựa, nhà ở ____. Chừng nào thợ tới được?
+            </p>
+          ))
+        }
+      </div>
+      <p>Đây là bản mẫu nên tin không gửi đi đâu. Ở trang thật, nút này mở Zalo của thợ với câu trên soạn sẵn.</p>
+      <button class="nut-goi" type="button" popovertarget="tin-zalo" popovertargetaction="hide">Đóng lại</button>
+    </div>
+    <nav class="thanh" aria-label="Gọi thợ">
+      <a class="nut-goi" href={tel}>Gọi {THO.soDoc}</a>
+      <button class="nut-zalo" type="button" popovertarget="tin-zalo">Zalo</button>
+    </nav>
+  </Fragment>
+</Base>

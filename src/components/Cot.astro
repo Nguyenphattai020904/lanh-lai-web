@@ -1,0 +1,48 @@
+---
+// Món đồ đứng dưới máy, mỗi bệnh một món: nhiệt kế, thau hứng nước, tiếng kêu, mùi, cầu dao.
+const vach = Array.from({ length: 13 }, (_, i) => `M58 ${42 + i * 11}h${i % 3 ? 7 : 13}`).join("");
+---
+
+<div class="cot" aria-hidden="true">
+  <div class="chi chi-lanh">
+    <svg viewBox="0 0 100 230">
+      <path class="bong" d="M20 12h66v210H20z" />
+      <path fill="#fff" d="M14 4h66v210H14z" />
+      <circle cx="47" cy="14" r="3" fill="#8b989d" />
+      <path fill="none" stroke="#c3cdd0" stroke-width="13" stroke-linecap="round" d="M43 34v146" />
+      <path class="thuy-ngan" stroke="#d2321a" stroke-width="7" stroke-linecap="round" d="M43 60v120" />
+      <circle cx="43" cy="184" r="14" fill="#d2321a" />
+      <path stroke="#1b252a" stroke-width="2" d={vach} />
+    </svg>
+  </div>
+  <div class="chi chi-nuoc">
+    <span class="giot"><i><b></b><b></b><b></b><b></b></i></span>
+    <svg viewBox="0 0 120 62">
+      <path fill="#1f7f97" d="M14 14h92l-4 14H18z" />
+      <path class="gon" fill="none" stroke="#dff5fa" stroke-width="3" stroke-linecap="round" d="M42 21h36" />
+      <path fill="#d2321a" d="M6 12q0-6 6-6h4l3 14h82l3-14h4q6 0 6 6t-6 7l-8 33q-2 8-10 8H30q-8 0-10-8l-8-33q-6-1-6-7z" />
+      <path fill="#a82411" d="M18 34h84l-2 7H20z" />
+    </svg>
+  </div>
+  <div class="chi chi-keu cot-keu"><b>Rè</b><b>Rè</b><b>Cạch</b><b>Rè</b></div>
+  <div class="chi chi-hoi">
+    <svg viewBox="0 0 100 230">
+      <path class="mui-to" d="M30 6q34 22 0 46t0 46 0 46 0 46M68 34q34 22 0 46t0 46 0 46 0 46" />
+      <g class="ruoi" fill="#1b252a">
+        <ellipse cx="52" cy="150" rx="6" ry="4.500" /><path fill="#fff" stroke="#1b252a" stroke-width="1.500" d="M50 147q-9-12-12-3 4 5 12 3zM54 147q9-12 12-3-4 5-12 3z" />
+        <ellipse cx="18" cy="84" rx="5" ry="4" /><path fill="#fff" stroke="#1b252a" stroke-width="1.500" d="M16 81q-8-10-10-2 4 4 10 2zM20 81q8-10 10-2-4 4-10 2z" />
+      </g>
+    </svg>
+  </div>
+  <div class="chi chi-nguon">
+    <span class="day"></span>
+    <svg viewBox="0 0 100 130">
+      <path class="bong" d="M20 10h74v120H20z" />
+      <rect x="12" y="2" width="76" height="118" rx="7" fill="#f3f6f6" />
+      <path fill="#222b30" d="M34 26h32v70H34z" />
+      <path class="can" d="M37 60h26v32H37z" />
+      <path stroke="#9aa7ab" stroke-width="3" d="M42 84h16m-16-6h16" />
+      <path fill="none" stroke="#1b252a" stroke-width="3" d="M50 9v11M50 102a5.500 5.500 0 1 0 .1 0z" />
+    </svg>
+  </div>
+</div>

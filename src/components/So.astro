@@ -1,0 +1,18 @@
+---
+import { bayVach } from "../bay-vach.mjs";
+interface Props {
+  so: string;
+  class?: string;
+}
+const { so } = Astro.props;
+const { sang, tat } = bayVach(so);
+const r = so.length * 32;
+---
+
+<svg class:list={["so", Astro.props.class]} viewBox={`-6 -4 ${r + 14} 44`} aria-hidden="true">
+  <g fill="none" stroke="currentColor" stroke-width="5" transform="skewX(-6)">
+    <path class="so-tat" d={tat} />
+    <path d={sang} />
+    <path stroke-width="2.6" d={`M${r - 1} 0a3.4 3.4 0 1 1-.1 0z`} />
+  </g>
+</svg>

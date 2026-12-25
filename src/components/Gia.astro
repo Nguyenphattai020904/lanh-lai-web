@@ -1,0 +1,12 @@
+---
+// Giá: số bằng chữ to Phudu, "tới" và "đ" bằng chữ thường (Phudu không có đ thường).
+import { nghin } from "../gia.mjs";
+interface Props {
+  tu: number;
+  toi: number;
+  class?: string;
+}
+const { tu, toi } = Astro.props;
+---
+
+<b class:list={["so-tien", Astro.props.class]}>{tu !== toi && <>{nghin(tu)} <small>tới</small> </>}{nghin(toi)}<small>đ</small></b>
