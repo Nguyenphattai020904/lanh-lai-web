@@ -11,7 +11,7 @@ Bấm bệnh của máy thì cả trang đổi theo: lý do, cách tự thử, g
 - **Bản mẫu:** thương hiệu, giá và thông tin cửa hàng là giả định, không bán hàng thật
 - **Bản quyền:** mã để xem và tham khảo. Muốn dùng lại thì hỏi tôi trước. Phông, ảnh, mẫu 3D của người khác theo giấy phép riêng của họ
 
-Lệnh nào có đường dẫn `D:/TAI/...` thì dùng công cụ trên máy của tôi, không nằm trong kho này. Chạy và build web thì không cần tới.
+**Dùng agent (Claude Code, Codex…) để sửa web này:** mở thư mục này rồi giao việc. Claude Code tự đọc `CLAUDE.md`; agent khác thì bảo nó "đọc README.md và AGENTS.md rồi làm".
 
 ---
 
@@ -25,9 +25,16 @@ HTML và CSS thuần, không có JavaScript. Cả trang kể cả phông chữ k
 
 ```
 npm install
-npm run dev        # cổng khai trong D:\TAI\.claude\launch.json là 4330
+npm run dev        # thêm -- --port 4330 nếu muốn cổng cố định
 npm run build      # ra dist/
 ```
+
+## Thiết kế theo ý nào
+
+- **Khách của trang:** người có máy lạnh vừa hư giữa trưa, đang bực, cầm điện thoại một tay.
+- **Điểm nhấn:** chọn bệnh của máy thì thấy lý do hay gặp, tự thử gì cho an toàn, giá khoảng bao nhiêu, rồi gọi. Không có JavaScript.
+- **Nhìn:** bức tường nóng màu cam đào, máy lạnh treo trên cao, cái remote là chỗ bấm. Chọn bệnh nào thì cả bức tường đổi màu theo. Chữ Phudu và Familjen Grotesk.
+- **Giữ nguyên khi sửa:** không thêm JavaScript, cả trang dưới 100 KB. Lời khuyên phải an toàn điện: ngắt cầu dao trước, không xúi khách mở máy hay đụng gas.
 
 ## Sửa chữ và giá ở đâu
 
@@ -49,11 +56,11 @@ Năm bệnh đổi qua lại nhờ `:has()` trong CSS. Trình duyệt cũ chưa 
 ```
 npm run build
 node kiem/thu.mjs                              # bài thử riêng, thêm tên phần để chạy một phần
-node D:/TAI/landing-chung/kiem.mjs lanh-lai-web   # bộ kiểm chung
+node kiem/chung.mjs   # bộ kiểm chung
 node kiem/chup.mjs 390x800:lanh,nuoc 1440x900:nguon:full   # chụp hình vào kiem/hinh/
 ```
 
-Các lệnh này dùng Chrome trên máy và `playwright-core` ở `D:/TAI/de-web/mau-3d`.
+Cần Google Chrome cài sẵn trên máy. `npm run kiem` chạy hết các bài kiểm.
 
 Ảnh chia sẻ chụp từ chính trang: build, chạy `node kiem/chia-se.mjs`, rồi build lại.
 

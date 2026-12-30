@@ -2,10 +2,10 @@
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
-import { createRequire } from "node:module";
 import { gzipSync } from "node:zlib";
+import { chromium } from "playwright-core";
+export { chromium };
 
-export const { chromium } = createRequire("D:/TAI/de-web/mau-3d/package.json")("playwright-core");
 const root = path.resolve(import.meta.dirname, "../dist");
 const KIEU = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".jpg": "image/jpeg", ".txt": "text/plain" };
 
